@@ -10,7 +10,7 @@ SCENES = [
     ("scene5.mp3", "И сегодня его главная мечта — построить город на Марсе. А о чём мечтаешь ты?"),
 ]
 
-VOICE = "ru_RU-terra5871-medium"
+VOICE = "ru_RU-dmitri-medium"
 MODEL_DIR = os.path.expanduser("~/.local/share/piper")
 MODEL_PATH = os.path.join(MODEL_DIR, f"{VOICE}.onnx")
 CONFIG_PATH = os.path.join(MODEL_DIR, f"{VOICE}.onnx.json")
@@ -19,7 +19,7 @@ def ensure_model():
     if os.path.exists(MODEL_PATH) and os.path.exists(CONFIG_PATH):
         return
     os.makedirs(MODEL_DIR, exist_ok=True)
-    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/terra5871/medium"
+    base = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/dmitri/medium"
     for fname in [f"{VOICE}.onnx", f"{VOICE}.onnx.json"]:
         url = f"{base}/{fname}?download=true"
         print(f"[INFO] Downloading {fname}...")
