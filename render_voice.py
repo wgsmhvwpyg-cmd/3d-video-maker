@@ -14,7 +14,7 @@ import wave
 AUDIO_DIR = "audio"
 os.makedirs(AUDIO_DIR, exist_ok=True)
 
-VOICE = "ru_RU-dmitri-medium"
+VOICE = "ru_RU-denis-medium"
 MODEL_DIR = os.path.expanduser("~/.local/share/piper")
 MODEL_PATH = os.path.join(MODEL_DIR, f"{VOICE}.onnx")
 CONFIG_PATH = os.path.join(MODEL_DIR, f"{VOICE}.onnx.json")
@@ -24,7 +24,7 @@ def ensure_model():
     if os.path.exists(MODEL_PATH) and os.path.exists(CONFIG_PATH):
         return
     os.makedirs(MODEL_DIR, exist_ok=True)
-    base = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/dmitri/medium"
+    base = "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/denis/medium"
     for fname in [f"{VOICE}.onnx", f"{VOICE}.onnx.json"]:
         url = f"{base}/{fname}?download=true"
         print(f"[INFO] Downloading {fname}...")
