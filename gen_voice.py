@@ -75,7 +75,7 @@ def ws_recv_frame(sock):
         data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
     return opcode, data
 
-def edge_tts_save(text, out_path, voice="ru-RU-SvetlanaNeural", rate="+10%"):
+def edge_tts_save(text, out_path, voice="ru-RU-DmitryNeural", rate="+8%"):
     conn_id = uuid.uuid4().hex
     gec = generate_sec_ms_gec()
     host = "speech.platform.bing.com"
@@ -123,7 +123,7 @@ def edge_tts_save(text, out_path, voice="ru-RU-SvetlanaNeural", rate="+10%"):
     req_id = uuid.uuid4().hex
     ssml = (
         f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='ru-RU'>"
-        f"<voice name='{voice}'><prosody rate='{rate}'pitch='-4Hz'>{text}</prosody></voice>"
+        f"<voice name='{voice}'><prosody rate='{rate}'pitch='-2Hz'>{text}</prosody></voice>"
         f"</speak>"
     )
     ssml_msg = (
