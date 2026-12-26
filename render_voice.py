@@ -21,9 +21,9 @@ def ensure_model():
     os.makedirs(MODEL_DIR, exist_ok=True)
     base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/terra5871/medium"
     for fname in [f"{VOICE}.onnx", f"{VOICE}.onnx.json"]:
-        url = f"{base}/{fname}"
+        url = f"{base}/{fname}?download=true"
         print(f"[INFO] Downloading {fname}...")
-        subprocess.run(["curl", "-L", "-o", os.path.join(MODEL_DIR, fname), url], check=True)
+        subprocess.run(["wget", "-O", os.path.join(MODEL_DIR, fname), url], check=True)
 
 def piper_save(text, out_path):
     ensure_model()
