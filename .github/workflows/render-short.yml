@@ -54,7 +54,10 @@ jobs:
           SHORT_PROMPT: ${{ inputs.prompt || 'История Илона Маска' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 generate_script.py
-
+      - name: Install Piper TTS
+        run: |
+          pip install piper-tts
+          sudo apt-get update && sudo apt-get install -y libsndfile1
       - name: Generate Russian Neural Voiceover & BG Music
         env:
           TTS_VOICE: ${{ inputs.voice || 'ru-RU-DmitryNeural' }}
